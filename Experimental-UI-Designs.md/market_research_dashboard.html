@@ -1,0 +1,967 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Research Dashboard — DataGrid Markets</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-obsidian': '#0F0F12',
+        'on-brand-obsidian': '#FFFFFF',
+        'emerald-vivid': '#21D789',
+        'on-emerald-vivid': '#002113',
+        'violet-vivid': '#7B61FF',
+        'on-violet-vivid': '#101010',
+        'light-primary': '#006947',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00855B',
+        'light-on-primary-container': '#F5FFF6',
+        'light-secondary': '#5427E6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6D4AFF',
+        'light-on-secondary-container': '#F3EDFF',
+        'light-tertiary': '#A000B2',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C128D4',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#FBF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FBF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#D9E6DC',
+        'light-on-surface-variant': '#3E4942',
+        'light-outline': '#6E7A72',
+        'light-outline-variant': '#BDCAC0',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F3F0F4',
+        'light-inverse-primary': '#72DAA9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#72DAA9',
+        'dark-on-primary': '#003824',
+        'dark-primary-container': '#36A375',
+        'dark-on-primary-container': '#000D06',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#2F009C',
+        'dark-secondary-container': '#4709DB',
+        'dark-on-secondary-container': '#BBAEFF',
+        'dark-tertiary': '#FDA9FF',
+        'dark-on-tertiary': '#580063',
+        'dark-tertiary-container': '#E34DF4',
+        'dark-on-tertiary-container': '#1B001F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131316',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#131316',
+        'dark-surface-dim': '#131316',
+        'dark-surface-bright': '#39393C',
+        'dark-surface-container-lowest': '#0E0E11',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-surface-container-highest': '#353438',
+        'dark-on-surface': '#E4E1E6',
+        'dark-surface-variant': '#3E4942',
+        'dark-on-surface-variant': '#BDCAC0',
+        'dark-outline': '#87948B',
+        'dark-outline-variant': '#3E4942',
+        'dark-inverse-surface': '#E4E1E6',
+        'dark-inverse-on-surface': '#303033',
+        'dark-inverse-primary': '#006C49',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="min-h-[1024px] w-56 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Mark (inspired by geometric DG_ terminal mark) -->
+        <div class="flex items-center gap-md px-xs">
+          <div class="relative w-9 h-9 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 36 36" class="w-9 h-9" aria-hidden="true">
+              <polygon points="4,2 30,0 36,24 12,34" fill="#21D789"></polygon>
+              <polygon points="10,4 36,10 32,36 2,28" fill="#7B61FF" opacity="0.85"></polygon>
+              <rect x="6" y="6" width="24" height="24" rx="2" fill="#0F0F12"></rect>
+              <text x="10" y="20" fill="#FFFFFF" font-family="Alata, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5">DG</text>
+              <rect x="10" y="24" width="8" height="2" fill="#21D789"></rect>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">DataGrid</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MARKETS</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="#markets" class="flex items-center gap-md px-md py-sm rounded bg-brand-obsidian text-on-brand-obsidian font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">candlestick_chart</span>
+            <span data-design-text-token="label-lg">Markets</span>
+          </a>
+          <a href="#watchlist" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+            <span data-design-text-token="label-lg">Watchlists</span>
+          </a>
+          <a href="#screener" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">filter_alt</span>
+            <span data-design-text-token="label-lg">Screener</span>
+          </a>
+          <a href="#macro" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg">Macro</span>
+          </a>
+          <a href="#filings" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Filings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Session & Market Status -->
+      <div class="flex flex-col gap-md pt-lg border-t border-light-outline-variant">
+        <div class="flex items-center justify-between px-sm py-xs rounded bg-light-surface-container-low">
+          <div class="flex items-center gap-sm">
+            <span class="w-2 h-2 rounded-full bg-light-primary inline-block" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">NYSE OPEN</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11:21</span>
+        </div>
+        <div class="flex items-center gap-sm px-xs">
+          <div class="w-8 h-8 rounded bg-light-surface-container-high text-light-on-surface flex items-center justify-center font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">MV</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">M. Vance</span>
+            <span class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">Equity Research</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Market Strip & Global Actions -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-xl py-md flex flex-wrap items-center justify-between gap-lg">
+        <!-- Search & Index Strip -->
+        <div class="flex items-center gap-lg flex-wrap flex-1 min-w-0">
+          <div class="relative w-64 shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="ticker-search" type="search" placeholder="Search ticker or company..." aria-label="Search ticker or company" class="w-full pl-2xl pr-lg py-xs rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex items-center gap-lg overflow-x-auto py-xs" aria-label="Market indices">
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">SPX</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">5,892.45</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">+1.18%</span>
+            </div>
+            <div class="w-px h-4 bg-light-outline-variant shrink-0" aria-hidden="true"></div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">NDX</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">21,148.90</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">+1.64%</span>
+            </div>
+            <div class="w-px h-4 bg-light-outline-variant shrink-0" aria-hidden="true"></div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">DJI</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">43,810.30</span>
+              <span class="font-mono text-mono-sm text-light-error tabular-nums" data-design-text-token="mono-sm">-0.22%</span>
+            </div>
+            <div class="w-px h-4 bg-light-outline-variant shrink-0" aria-hidden="true"></div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">VIX</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">13.42</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">-4.15%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Actions (from Component Kit) -->
+        <div class="flex items-center gap-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Export CSV</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Compare ticker</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Analytical Workspace Grid -->
+      <main class="flex-1 p-xl grid grid-cols-12 gap-xl items-start">
+
+        <!-- Left / Center Stage: Live Chart + Valuation & Peers (8 cols) -->
+        <section class="col-span-12 xl:col-span-8 flex flex-col gap-xl min-w-0">
+
+          <!-- Primary Live Price Chart Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-xl flex flex-col gap-lg">
+            <!-- Ticker Header & Live Price -->
+            <header class="flex flex-col md:flex-row md:items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs min-w-0">
+                <div class="flex items-center gap-sm flex-wrap">
+                  <span id="active-symbol" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">NVDA</span>
+                  <span id="active-name" class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">NVIDIA Corporation</span>
+                  <span id="active-exchange" class="px-sm py-xs rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">NASDAQ · SEMIS</span>
+                </div>
+                <div class="flex items-baseline gap-md flex-wrap">
+                  <span id="active-price" class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">$142.85</span>
+                  <span id="active-delta" class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">+$4.72 (+3.42%)</span>
+                </div>
+                <p id="active-range" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                  Range $138.90–$143.40 · Vol 48.2M · Prev $138.13
+                </p>
+              </div>
+
+              <!-- Chart Controls: Timeframes & Mode -->
+              <div class="flex flex-col items-end gap-sm shrink-0">
+                <!-- COMPONENT: tabs-horizontal -->
+                <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-md">
+                  <div role="tablist" aria-label="Chart timeframes" class="inline-flex items-center gap-xs p-xs rounded bg-light-surface-container border border-light-outline-variant">
+                    <button role="tab" data-tf="1D" aria-selected="true" tabindex="0" class="tf-btn px-md py-xs rounded-sm bg-brand-obsidian text-on-brand-obsidian font-mono text-mono-sm transition-colors duration-state-change">
+                      <span data-design-text-token="mono-sm">1D</span>
+                    </button>
+                    <button role="tab" data-tf="1W" aria-selected="false" tabindex="-1" class="tf-btn px-md py-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-mono text-mono-sm transition-colors duration-state-change">
+                      <span data-design-text-token="mono-sm">1W</span>
+                    </button>
+                    <button role="tab" data-tf="1M" aria-selected="false" tabindex="-1" class="tf-btn px-md py-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-mono text-mono-sm transition-colors duration-state-change">
+                      <span data-design-text-token="mono-sm">1M</span>
+                    </button>
+                    <button role="tab" data-tf="3M" aria-selected="false" tabindex="-1" class="tf-btn px-md py-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-mono text-mono-sm transition-colors duration-state-change">
+                      <span data-design-text-token="mono-sm">3M</span>
+                    </button>
+                    <button role="tab" data-tf="1Y" aria-selected="false" tabindex="-1" class="tf-btn px-md py-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-mono text-mono-sm transition-colors duration-state-change">
+                      <span data-design-text-token="mono-sm">1Y</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Chart Type & Overlays -->
+                <div class="flex items-center gap-md">
+                  <!-- COMPONENT: tabs-with-icon -->
+                  <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+                    <div role="tablist" aria-label="Chart mode" class="inline-flex items-center gap-xs border-b border-light-outline-variant">
+                      <button role="tab" data-mode="candles" aria-selected="true" tabindex="0" class="mode-btn inline-flex items-center gap-xs px-md py-xs border-b-2 border-light-primary text-light-primary font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">candlestick_chart</span>
+                        <span data-design-text-token="label-md">Candles</span>
+                      </button>
+                      <button role="tab" data-mode="line" aria-selected="false" tabindex="-1" class="mode-btn inline-flex items-center gap-xs px-md py-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">show_chart</span>
+                        <span data-design-text-token="label-md">Line</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-xs">
+                    <button id="toggle-ema" type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-light-secondary text-light-secondary bg-light-surface-container-low font-mono text-mono-sm">
+                      <span class="w-2 h-2 rounded-full bg-light-secondary inline-block" aria-hidden="true"></span>
+                      <span data-design-text-token="mono-sm">EMA 20</span>
+                    </button>
+                    <button id="toggle-vwap" type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-light-tertiary text-light-tertiary bg-light-surface-container-low font-mono text-mono-sm">
+                      <span class="w-2 h-2 rounded-full bg-light-tertiary inline-block" aria-hidden="true"></span>
+                      <span data-design-text-token="mono-sm">VWAP</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <!-- Live OHLC Readout Strip -->
+            <div id="ohlc-strip" class="flex flex-wrap items-center justify-between gap-md px-md py-sm rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm tabular-nums">
+              <div class="flex items-center gap-lg">
+                <span class="text-light-on-surface-variant" data-design-text-token="mono-sm">O <strong id="ohlc-o" class="text-light-on-surface font-medium">$139.40</strong></span>
+                <span class="text-light-on-surface-variant" data-design-text-token="mono-sm">H <strong id="ohlc-h" class="text-light-on-surface font-medium">$143.40</strong></span>
+                <span class="text-light-on-surface-variant" data-design-text-token="mono-sm">L <strong id="ohlc-l" class="text-light-on-surface font-medium">$138.90</strong></span>
+                <span class="text-light-on-surface-variant" data-design-text-token="mono-sm">C <strong id="ohlc-c" class="text-light-primary font-medium">$142.85</strong></span>
+                <span class="text-light-on-surface-variant" data-design-text-token="mono-sm">VOL <strong id="ohlc-v" class="text-light-on-surface font-medium">4.82M</strong></span>
+              </div>
+              <span id="ohlc-time" class="text-light-on-surface-variant" data-design-text-token="mono-sm">11:20 EST · 5m Bar</span>
+            </div>
+
+            <!-- Interactive SVG Chart Container -->
+            <div class="relative w-full h-80 bg-light-surface-container-lowest rounded border border-light-outline-variant overflow-hidden">
+              <svg id="main-chart" viewBox="0 0 800 320" class="w-full h-full block" role="img" aria-label="Interactive stock price and volume chart"></svg>
+            </div>
+          </article>
+
+          <!-- Bottom Analytical Split: Key Valuation Metrics + Peer Relative Strength -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+
+            <!-- Valuation & Technical Summary Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col justify-between gap-md h-full">
+              <header class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Valuation &amp; technicals</h2>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">TTM</span>
+              </header>
+
+              <div class="grid grid-cols-2 gap-md">
+                <div class="p-md rounded bg-light-surface-container-low flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Market Cap</span>
+                  <span id="stat-mcap" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">$3.49T</span>
+                </div>
+                <div class="p-md rounded bg-light-surface-container-low flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">P/E Ratio</span>
+                  <span id="stat-pe" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">54.2x</span>
+                </div>
+                <div class="p-md rounded bg-light-surface-container-low flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">52W High</span>
+                  <span id="stat-52h" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">$148.88</span>
+                </div>
+                <div class="p-md rounded bg-light-surface-container-low flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">RSI (14)</span>
+                  <span id="stat-rsi" class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">64.8</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Sector Peer Comparison Table -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col gap-md h-full">
+              <header class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sector peers</h2>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">1D PERF</span>
+              </header>
+
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant">
+                      <th scope="col" class="py-xs font-label text-label-sm text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm">Ticker</span>
+                      </th>
+                      <th scope="col" class="py-xs font-label text-label-sm text-light-on-surface-variant text-right">
+                        <span data-design-text-token="label-sm">Last</span>
+                      </th>
+                      <th scope="col" class="py-xs font-label text-label-sm text-light-on-surface-variant text-right">
+                        <span data-design-text-token="label-sm">1D %</span>
+                      </th>
+                      <th scope="col" class="py-xs font-label text-label-sm text-light-on-surface-variant text-right">
+                        <span data-design-text-token="label-sm">P/E</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">NVDA</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">$142.85</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-primary tabular-nums"><span data-design-text-token="mono-md">+3.42%</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">54.2x</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">AVGO</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">$178.40</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-primary tabular-nums"><span data-design-text-token="mono-md">+2.18%</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">38.4x</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">AMD</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">$138.12</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-error tabular-nums"><span data-design-text-token="mono-md">-0.84%</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">44.9x</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">TSM</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">$196.70</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-primary tabular-nums"><span data-design-text-token="mono-md">+1.95%</span></td>
+                      <td class="py-sm text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">29.1x</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Right Rail: Live Watchlist & Catalyst Feed (4 cols) -->
+        <aside class="col-span-12 xl:col-span-4 flex flex-col gap-xl min-w-0">
+
+          <!-- Live Watchlist Panel -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Active watchlist</h2>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Click any row to inspect chart</span>
+              </div>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Add symbol to watchlist" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+              </button>
+            </header>
+
+            <!-- Watchlist Segment Filter -->
+            <div class="flex items-center gap-xs p-xs rounded bg-light-surface-container border border-light-outline-variant">
+              <button type="button" class="wl-filter flex-1 py-xs px-sm rounded-sm bg-brand-obsidian text-on-brand-obsidian font-label text-label-md" data-group="all">
+                <span data-design-text-token="label-md">All (8)</span>
+              </button>
+              <button type="button" class="wl-filter flex-1 py-xs px-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-group="semis">
+                <span data-design-text-token="label-md">Semis</span>
+              </button>
+              <button type="button" class="wl-filter flex-1 py-xs px-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-group="mega">
+                <span data-design-text-token="label-md">Mega Cap</span>
+              </button>
+            </div>
+
+            <!-- COMPONENT: table-interactive -->
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant">
+                    <th scope="col" aria-sort="none" class="py-sm px-xs font-label text-label-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-sm">Symbol</span>
+                    </th>
+                    <th scope="col" class="py-sm px-xs font-label text-label-sm text-light-on-surface-variant text-center">
+                      <span data-design-text-token="label-sm">Trend</span>
+                    </th>
+                    <th scope="col" aria-sort="none" class="py-sm px-xs font-label text-label-sm text-light-on-surface-variant text-right">
+                      <span data-design-text-token="label-sm">Last</span>
+                    </th>
+                    <th scope="col" aria-sort="descending" class="py-sm px-xs font-label text-label-sm text-light-on-surface text-right">
+                      <span data-design-text-token="label-sm">1D %</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="watchlist-body" class="divide-y divide-light-outline-variant">
+                  <!-- Populated by inline script -->
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Analyst Catalyst & Filing Notes -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Research catalysts</h2>
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">LIVE FEED</span>
+            </header>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant">
+              <div class="py-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">NVDA · Institutional Flow</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11:04</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Block sweep 420K shares at $142.10 ask; relative volume 1.38x 20-day avg.</p>
+              </div>
+              <div class="py-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">MSFT · SEC Form 8-K</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">09:45</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Quarterly dividend declared at $0.83/share; ex-dividend Feb 20.</p>
+              </div>
+              <div class="py-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">AVGO · Consensus Revision</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08:30</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">FY26 AI custom silicon revenue estimate raised to $19.4B (+14% YoY).</p>
+              </div>
+            </div>
+          </article>
+
+        </aside>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TICKERS = [
+        {
+          symbol: 'NVDA',
+          name: 'NVIDIA Corporation',
+          exchange: 'NASDAQ · SEMIS',
+          group: 'semis',
+          price: 142.85,
+          delta: 4.72,
+          pct: 3.42,
+          range: 'Day Range $138.90 – $143.40 · Vol 48.2M · Prev Close $138.13',
+          mcap: '$3.49T',
+          pe: '54.2x',
+          high52: '$148.88',
+          rsi: '64.8',
+          series: [138.1, 138.8, 139.4, 139.0, 139.9, 140.5, 140.2, 141.1, 140.8, 141.6, 142.1, 141.7, 142.4, 142.9, 142.5, 143.1, 142.6, 142.85]
+        },
+        {
+          symbol: 'MSFT',
+          name: 'Microsoft Corp.',
+          exchange: 'NASDAQ · MEGA CAP',
+          group: 'mega',
+          price: 441.20,
+          delta: 5.18,
+          pct: 1.19,
+          range: 'Day Range $436.10 – $442.05 · Vol 24.8M · Prev Close $436.02',
+          mcap: '$3.28T',
+          pe: '36.1x',
+          high52: '$468.35',
+          rsi: '58.2',
+          series: [436.0, 436.5, 437.2, 436.9, 437.8, 438.4, 438.1, 439.0, 439.6, 439.2, 440.1, 440.7, 440.3, 441.0, 441.5, 441.1, 441.4, 441.2]
+        },
+        {
+          symbol: 'AAPL',
+          name: 'Apple Inc.',
+          exchange: 'NASDAQ · MEGA CAP',
+          group: 'mega',
+          price: 238.64,
+          delta: 1.92,
+          pct: 0.81,
+          range: 'Day Range $236.40 – $239.10 · Vol 39.1M · Prev Close $236.72',
+          mcap: '$3.61T',
+          pe: '34.8x',
+          high52: '$244.10',
+          rsi: '55.4',
+          series: [236.7, 236.9, 237.3, 237.1, 237.6, 237.9, 237.5, 238.0, 238.2, 238.1, 238.4, 238.7, 238.3, 238.5, 238.8, 238.6, 238.7, 238.64]
+        },
+        {
+          symbol: 'AVGO',
+          name: 'Broadcom Inc.',
+          exchange: 'NASDAQ · SEMIS',
+          group: 'semis',
+          price: 178.40,
+          delta: 3.81,
+          pct: 2.18,
+          range: 'Day Range $174.90 – $179.15 · Vol 19.4M · Prev Close $174.59',
+          mcap: '$832B',
+          pe: '38.4x',
+          high52: '$186.42',
+          rsi: '61.1',
+          series: [174.6, 175.1, 175.6, 175.3, 176.0, 176.4, 176.1, 176.9, 177.2, 177.0, 177.5, 177.8, 177.6, 178.1, 178.5, 178.2, 178.6, 178.4]
+        },
+        {
+          symbol: 'AMD',
+          name: 'Advanced Micro Devices',
+          exchange: 'NASDAQ · SEMIS',
+          group: 'semis',
+          price: 138.12,
+          delta: -1.17,
+          pct: -0.84,
+          range: 'Day Range $137.40 – $139.85 · Vol 31.7M · Prev Close $139.29',
+          mcap: '$223B',
+          pe: '44.9x',
+          high52: '$187.28',
+          rsi: '43.6',
+          series: [139.3, 139.5, 139.1, 139.2, 138.8, 138.6, 138.9, 138.5, 138.3, 138.6, 138.2, 138.0, 138.4, 138.1, 137.9, 138.2, 138.0, 138.12]
+        },
+        {
+          symbol: 'META',
+          name: 'Meta Platforms Inc.',
+          exchange: 'NASDAQ · MEGA CAP',
+          group: 'mega',
+          price: 612.45,
+          delta: 9.80,
+          pct: 1.63,
+          range: 'Day Range $603.10 – $614.20 · Vol 14.2M · Prev Close $602.65',
+          mcap: '$1.54T',
+          pe: '28.9x',
+          high52: '$624.50',
+          rsi: '62.3',
+          series: [602.7, 603.8, 604.9, 604.2, 605.8, 607.1, 606.5, 608.0, 609.2, 608.7, 610.1, 610.8, 610.2, 611.4, 612.0, 611.8, 612.6, 612.45]
+        },
+        {
+          symbol: 'AMZN',
+          name: 'Amazon.com Inc.',
+          exchange: 'NASDAQ · MEGA CAP',
+          group: 'mega',
+          price: 218.90,
+          delta: -0.64,
+          pct: -0.29,
+          range: 'Day Range $217.50 – $220.40 · Vol 28.5M · Prev Close $219.54',
+          mcap: '$2.30T',
+          pe: '41.2x',
+          high52: '$226.10',
+          rsi: '49.1',
+          series: [219.5, 219.8, 219.4, 219.6, 219.1, 218.8, 219.2, 218.9, 218.7, 219.0, 218.6, 218.8, 219.1, 218.7, 218.5, 218.9, 218.8, 218.9]
+        },
+        {
+          symbol: 'TSM',
+          name: 'Taiwan Semiconductor',
+          exchange: 'NYSE · SEMIS',
+          group: 'semis',
+          price: 196.70,
+          delta: 3.76,
+          pct: 1.95,
+          range: 'Day Range $193.20 – $197.45 · Vol 16.8M · Prev Close $192.94',
+          mcap: '$1.02T',
+          pe: '29.1x',
+          high52: '$212.60',
+          rsi: '59.7',
+          series: [192.9, 193.4, 193.9, 193.6, 194.2, 194.8, 194.5, 195.1, 195.6, 195.3, 195.9, 196.2, 196.0, 196.4, 196.8, 196.5, 196.9, 196.7]
+        }
+      ];
+
+      let activeSymbol = 'NVDA';
+      let activeTimeframe = '1D';
+      let activeMode = 'candles';
+      let showEma = true;
+      let showVwap = true;
+      let activeGroup = 'all';
+
+      const tfMultipliers = { '1D': 1, '1W': 1.8, '1M': 3.2, '3M': 5.0, '1Y': 8.5 };
+
+      function buildSparkline(series, isPositive) {
+        const min = Math.min(...series);
+        const max = Math.max(...series);
+        const span = max - min || 1;
+        const pts = series.map((v, i) => {
+          const x = (i / (series.length - 1)) * 40;
+          const y = 17 - ((v - min) / span) * 14;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const stroke = isPositive ? '#006947' : '#BF0715';
+        return `<svg viewBox="0 0 40 20" class="w-10 h-5 inline-block" aria-hidden="true"><polyline fill="none" stroke="${stroke}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+      }
+
+      function renderWatchlist(filterText = '') {
+        const tbody = document.getElementById('watchlist-body');
+        const q = filterText.trim().toLowerCase();
+        const filtered = TICKERS.filter(t => {
+          const matchesGroup = activeGroup === 'all' || t.group === activeGroup;
+          const matchesSearch = !q || t.symbol.toLowerCase().includes(q) || t.name.toLowerCase().includes(q);
+          return matchesGroup && matchesSearch;
+        });
+
+        tbody.innerHTML = filtered.map(t => {
+          const isSelected = t.symbol === activeSymbol;
+          const isPos = t.pct >= 0;
+          const pctStr = `${isPos ? '+' : ''}${t.pct.toFixed(2)}%`;
+          const pctColor = isPos ? 'text-light-primary' : 'text-light-error';
+          const rowBg = isSelected ? 'bg-light-surface-variant/40' : 'hover:bg-light-surface-container-low';
+          const shortName = t.name.split(' ')[0];
+          return `
+            <tr data-symbol="${t.symbol}" aria-selected="${isSelected}" class="${rowBg} cursor-pointer transition-colors duration-state-change">
+              <td class="py-sm px-xs">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${t.symbol}</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${shortName}</span>
+                </div>
+              </td>
+              <td class="py-sm px-xs text-center">${buildSparkline(t.series, isPos)}</td>
+              <td class="py-sm px-xs text-right">
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">$${t.price.toFixed(2)}</span>
+              </td>
+              <td class="py-sm px-xs text-right">
+                <span class="font-mono text-mono-sm ${pctColor} tabular-nums" data-design-text-token="mono-sm">${pctStr}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-symbol]').forEach(row => {
+          row.addEventListener('click', () => {
+            activeSymbol = row.getAttribute('data-symbol');
+            updateActiveView();
+          });
+        });
+      }
+
+      function renderChart() {
+        const ticker = TICKERS.find(t => t.symbol === activeSymbol) || TICKERS[0];
+        const svg = document.getElementById('main-chart');
+        const mult = tfMultipliers[activeTimeframe] || 1;
+        const base = ticker.series[0];
+        const data = ticker.series.map((v, idx) => {
+          const close = base + (v - base) * mult;
+          const prev = idx === 0 ? base : base + (ticker.series[idx - 1] - base) * mult;
+          const swing = Math.abs(close - prev) * 0.65 + (ticker.price * 0.0025 * mult);
+          const open = prev;
+          const high = Math.max(open, close) + swing * 0.6;
+          const low = Math.min(open, close) - swing * 0.5;
+          const vol = 1.8 + ((idx * 7 + ticker.symbol.charCodeAt(0)) % 10) * 0.42;
+          return { open, high, low, close, vol };
+        });
+
+        const width = 800;
+        const height = 320;
+        const padL = 16;
+        const padR = 64;
+        const padT = 20;
+        const priceH = 210;
+        const volTop = 248;
+        const volH = 44;
+
+        const allHighs = data.map(d => d.high);
+        const allLows = data.map(d => d.low);
+        const maxP = Math.max(...allHighs);
+        const minP = Math.min(...allLows);
+        const pSpan = maxP - minP || 1;
+        const maxV = Math.max(...data.map(d => d.vol));
+
+        const yPrice = p => padT + ((maxP - p) / pSpan) * priceH;
+        const stepX = (width - padL - padR) / data.length;
+
+        let out = '';
+
+        // Gridlines & Y-Axis Labels
+        for (let i = 0; i <= 4; i++) {
+          const val = maxP - (pSpan * i) / 4;
+          const y = padT + (priceH * i) / 4;
+          out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#E4E1E6" stroke-width="1" />`;
+          out += `<text x="${width - padR + 8}" y="${(y + 4).toFixed(1)}" fill="#3E4942" font-family="Red Hat Mono, monospace" font-size="11">$${val.toFixed(2)}</text>`;
+        }
+
+        // Volume Bars
+        data.forEach((d, i) => {
+          const x = padL + i * stepX + stepX * 0.22;
+          const w = Math.max(6, stepX * 0.56);
+          const h = (d.vol / maxV) * volH;
+          const y = volTop + volH - h;
+          const isUp = d.close >= d.open;
+          const fill = isUp ? '#8EF7C4' : '#FFDAD6';
+          out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${fill}" />`;
+        });
+
+        // Candlesticks or Line/Area
+        if (activeMode === 'candles') {
+          data.forEach((d, i) => {
+            const cx = padL + i * stepX + stepX / 2;
+            const yH = yPrice(d.high);
+            const yL = yPrice(d.low);
+            const yO = yPrice(d.open);
+            const yC = yPrice(d.close);
+            const top = Math.min(yO, yC);
+            const bodyH = Math.max(3, Math.abs(yC - yO));
+            const w = Math.max(8, stepX * 0.48);
+            const isUp = d.close >= d.open;
+            const color = isUp ? '#006947' : '#BF0715';
+            out += `<line x1="${cx.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${color}" stroke-width="1.5" />`;
+            out += `<rect x="${(cx - w / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="1.5" fill="${color}" />`;
+          });
+        } else {
+          const pts = data.map((d, i) => {
+            const cx = padL + i * stepX + stepX / 2;
+            return `${cx.toFixed(1)},${yPrice(d.close).toFixed(1)}`;
+          });
+          const firstX = padL + stepX / 2;
+          const lastX = padL + (data.length - 1) * stepX + stepX / 2;
+          const baseLineY = padT + priceH;
+          const areaPts = `${firstX.toFixed(1)},${baseLineY} ${pts.join(' ')} ${lastX.toFixed(1)},${baseLineY}`;
+          const isPos = ticker.pct >= 0;
+          const stroke = isPos ? '#006947' : '#BF0715';
+          const fill = isPos ? 'rgba(0, 105, 71, 0.10)' : 'rgba(191, 7, 21, 0.10)';
+          out += `<polygon points="${areaPts}" fill="${fill}" />`;
+          out += `<polyline fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}" />`;
+        }
+
+        // EMA 20 Overlay (Electric Violet)
+        if (showEma) {
+          const emaPts = data.map((d, i) => {
+            const cx = padL + i * stepX + stepX / 2;
+            const avg = (d.open + d.close) / 2 - pSpan * 0.04;
+            return `${cx.toFixed(1)},${yPrice(avg).toFixed(1)}`;
+          }).join(' ');
+          out += `<polyline fill="none" stroke="#5427E6" stroke-width="1.75" stroke-dasharray="4 3" points="${emaPts}" />`;
+        }
+
+        // VWAP Overlay (Magenta)
+        if (showVwap) {
+          const vwapPts = data.map((d, i) => {
+            const cx = padL + i * stepX + stepX / 2;
+            const vwap = base + (d.close - base) * 0.55;
+            return `${cx.toFixed(1)},${yPrice(vwap).toFixed(1)}`;
+          }).join(' ');
+          out += `<polyline fill="none" stroke="#A000B2" stroke-width="1.5" points="${vwapPts}" />`;
+        }
+
+        // X-Axis Time Labels
+        const timeLabels = ['09:30', '10:00', '10:30', '11:00', '11:20'];
+        timeLabels.forEach((lbl, idx) => {
+          const x = padL + ((width - padL - padR) * idx) / (timeLabels.length - 1);
+          out += `<text x="${x.toFixed(1)}" y="312" fill="#3E4942" font-family="Red Hat Mono, monospace" font-size="11">${lbl}</text>`;
+        });
+
+        svg.innerHTML = out;
+
+        // Update OHLC readout with latest bar
+        const lastBar = data[data.length - 1];
+        document.getElementById('ohlc-o').textContent = `$${lastBar.open.toFixed(2)}`;
+        document.getElementById('ohlc-h').textContent = `$${lastBar.high.toFixed(2)}`;
+        document.getElementById('ohlc-l').textContent = `$${lastBar.low.toFixed(2)}`;
+        const cEl = document.getElementById('ohlc-c');
+        cEl.textContent = `$${lastBar.close.toFixed(2)}`;
+        cEl.className = `font-medium ${lastBar.close >= lastBar.open ? 'text-light-primary' : 'text-light-error'}`;
+        document.getElementById('ohlc-v').textContent = `${lastBar.vol.toFixed(2)}M`;
+        document.getElementById('ohlc-time').textContent = `11:20 EST · ${activeTimeframe} View`;
+      }
+
+      function updateActiveView() {
+        const t = TICKERS.find(item => item.symbol === activeSymbol) || TICKERS[0];
+        const isPos = t.pct >= 0;
+        document.getElementById('active-symbol').textContent = t.symbol;
+        document.getElementById('active-name').textContent = t.name;
+        document.getElementById('active-exchange').textContent = t.exchange;
+        document.getElementById('active-price').textContent = `$${t.price.toFixed(2)}`;
+        const deltaEl = document.getElementById('active-delta');
+        deltaEl.textContent = `${isPos ? '+' : ''}$${Math.abs(t.delta).toFixed(2)} (${isPos ? '+' : ''}${t.pct.toFixed(2)}%)`;
+        deltaEl.className = `font-mono text-mono-lg tabular-nums ${isPos ? 'text-light-primary' : 'text-light-error'}`;
+        document.getElementById('active-range').textContent = t.range;
+
+        document.getElementById('stat-mcap').textContent = t.mcap;
+        document.getElementById('stat-pe').textContent = t.pe;
+        document.getElementById('stat-52h').textContent = t.high52;
+        document.getElementById('stat-rsi').textContent = t.rsi;
+
+        renderWatchlist(document.getElementById('ticker-search').value);
+        renderChart();
+      }
+
+      // Wire timeframe tabs
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTimeframe = btn.getAttribute('data-tf');
+          document.querySelectorAll('.tf-btn').forEach(b => {
+            const sel = b === btn;
+            b.setAttribute('aria-selected', sel);
+            b.className = sel
+              ? 'tf-btn px-md py-xs rounded-sm bg-brand-obsidian text-on-brand-obsidian font-mono text-mono-sm transition-colors duration-state-change'
+              : 'tf-btn px-md py-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-mono text-mono-sm transition-colors duration-state-change';
+          });
+          renderChart();
+        });
+      });
+
+      // Wire chart mode tabs
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.getAttribute('data-mode');
+          document.querySelectorAll('.mode-btn').forEach(b => {
+            const sel = b === btn;
+            b.setAttribute('aria-selected', sel);
+            b.className = sel
+              ? 'mode-btn inline-flex items-center gap-xs px-md py-xs border-b-2 border-light-primary text-light-primary font-label text-label-md'
+              : 'mode-btn inline-flex items-center gap-xs px-md py-xs border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+          });
+          renderChart();
+        });
+      });
+
+      // Wire overlay toggles
+      document.getElementById('toggle-ema').addEventListener('click', function () {
+        showEma = !showEma;
+        this.setAttribute('aria-pressed', showEma);
+        this.classList.toggle('opacity-50', !showEma);
+        renderChart();
+      });
+      document.getElementById('toggle-vwap').addEventListener('click', function () {
+        showVwap = !showVwap;
+        this.setAttribute('aria-pressed', showVwap);
+        this.classList.toggle('opacity-50', !showVwap);
+        renderChart();
+      });
+
+      // Wire watchlist filter buttons
+      document.querySelectorAll('.wl-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.getAttribute('data-group');
+          document.querySelectorAll('.wl-filter').forEach(b => {
+            const sel = b === btn;
+            b.className = sel
+              ? 'wl-filter flex-1 py-xs px-sm rounded-sm bg-brand-obsidian text-on-brand-obsidian font-label text-label-md'
+              : 'wl-filter flex-1 py-xs px-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+          });
+          renderWatchlist(document.getElementById('ticker-search').value);
+        });
+      });
+
+      // Wire ticker search
+      document.getElementById('ticker-search').addEventListener('input', (e) => {
+        renderWatchlist(e.target.value);
+      });
+
+      // Initial render
+      updateActiveView();
+    })();
+  </script>
+
+
+</body></html>
