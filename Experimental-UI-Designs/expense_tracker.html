@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #f7f8fa;
+      --text: #171918;
+      --muted: #747976;
+      --line: #e6e8e7;
+      --primary: #167d5a;
+      --primary-soft: #daf4e8;
+      --danger: #c64b4b;
+      --danger-soft: #fde8e7;
+      --warning: #9a6b16;
+      --shadow: 0 8px 28px rgba(28, 37, 33, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      max-width: 1240px;
+      min-height: 100vh;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 18px 20px;
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px 28px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--text);
+      color: white;
+      font-size: 18px;
+    }
+
+    .nav { display: grid; gap: 6px; }
+
+    .nav-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 12px;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .nav-button.active {
+      background: var(--primary-soft);
+      color: #10543d;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--line);
+      padding: 18px 10px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    main {
+      min-width: 0;
+      padding: 30px 34px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+
+    .topbar p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .primary-button, .secondary-button, .icon-button {
+      border: 0;
+      border-radius: 9px;
+      min-height: 42px;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      padding: 0 17px;
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 5px 16px rgba(22, 125, 90, 0.18);
+    }
+
+    .secondary-button {
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .icon-button {
+      width: 36px;
+      min-height: 36px;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .summary-card {
+      min-height: 118px;
+      padding: 18px 20px;
+    }
+
+    .summary-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .summary-value {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 850;
+      letter-spacing: -1px;
+    }
+
+    .summary-meta {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .positive { color: var(--primary); }
+    .negative { color: var(--danger); }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+      gap: 16px;
+    }
+
+    .panel { padding: 20px; }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-select {
+      height: 36px;
+      min-width: 118px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 28px 0 10px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      height: 58px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .merchant-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .category-dot {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 9px;
+      background: var(--surface-2);
+      font-size: 15px;
+    }
+
+    .amount { font-weight: 800; white-space: nowrap; }
+    .actions { width: 76px; text-align: right; }
+    .row-action {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px;
+      font-size: 16px;
+    }
+    .row-action:hover { color: var(--text); }
+    .row-action.delete:hover { color: var(--danger); }
+
+    .empty {
+      padding: 38px 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .chart {
+      height: 182px;
+      margin: 4px 0 16px;
+    }
+
+    .chart svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .chart-grid line { stroke: var(--line); stroke-width: 1; }
+    .chart-area { fill: rgba(22, 125, 90, 0.10); }
+    .chart-line { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-point { fill: white; stroke: var(--primary); stroke-width: 2.5; }
+
+    .category-list { display: grid; gap: 12px; }
+
+    .category-row {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .category-name {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-weight: 750;
+    }
+
+    .progress {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--surface-2);
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    dialog {
+      width: min(480px, calc(100vw - 32px));
+      border: 0;
+      border-radius: 14px;
+      padding: 0;
+      box-shadow: 0 24px 70px rgba(20, 29, 25, 0.20);
+    }
+
+    dialog::backdrop { background: rgba(20, 25, 23, 0.38); }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-header h2 { margin: 0; font-size: 18px; }
+
+    form { padding: 20px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      height: 43px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 125, 90, 0.10);
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 74px minmax(0, 1fr); }
+      .sidebar { padding-inline: 10px; }
+      .brand { justify-content: center; padding-inline: 0; }
+      .brand-name, .nav-label, .sidebar-footer { display: none; }
+      .nav-button { justify-content: center; }
+      .content-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .app { display: block; }
+      .sidebar {
+        position: fixed;
+        z-index: 20;
+        bottom: 0;
+        top: auto;
+        width: 100%;
+        height: 64px;
+        display: block;
+        padding: 8px 12px;
+        border-top: 1px solid var(--line);
+        border-right: 0;
+      }
+      .brand { display: none; }
+      .nav { grid-template-columns: repeat(3, 1fr); }
+      .nav-button { height: 48px; }
+      main { padding: 22px 16px 86px; }
+      .topbar { align-items: flex-end; }
+      h1 { font-size: 24px; }
+      .topbar p { max-width: 220px; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .summary-card { min-height: 100px; }
+      .panel { padding: 16px 12px; }
+      .panel-header { align-items: flex-start; }
+      .filters { flex-direction: column; }
+      th:nth-child(3), td:nth-child(3) { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">$</span>
+        <span class="brand-name">Penny</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-button active" type="button" data-view="dashboard">
+          <span class="icon" aria-hidden="true">▦</span>
+          <span class="nav-label">Overview</span>
+        </button>
+        <button class="nav-button" type="button" data-view="transactions">
+          <span class="icon" aria-hidden="true">≡</span>
+          <span class="nav-label">Transactions</span>
+        </button>
+        <button class="nav-button" type="button" data-view="budgets">
+          <span class="icon" aria-hidden="true">◷</span>
+          <span class="nav-label">Budgets</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">Personal workspace</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Overview</h1>
+          <p id="page-subtitle">A clear look at your money.</p>
+        </div>
+        <button class="primary-button" id="open-add" type="button">+ Add expense</button>
+      </header>
+
+      <section class="summary-grid" aria-label="Account summary">
+        <article class="card summary-card">
+          <div class="summary-label">Current balance</div>
+          <div class="summary-value" id="balance">$0.00</div>
+          <div class="summary-meta" id="balance-meta">Available this month</div>
+        </article>
+        <article class="card summary-card">
+          <div class="summary-label">Income</div>
+          <div class="summary-value positive" id="income">$0.00</div>
+          <div class="summary-meta">Money received</div>
+        </article>
+        <article class="card summary-card">
+          <div class="summary-label">Expenses</div>
+          <div class="summary-value negative" id="expenses">$0.00</div>
+          <div class="summary-meta" id="expense-meta">No transactions yet</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card panel">
+          <header class="panel-header">
+            <h2>Recent transactions</h2>
+            <div class="filters">
+              <select class="filter-select" id="category-filter" aria-label="Filter by category">
+                <option value="All">All categories</option>
+              </select>
+              <select class="filter-select" id="month-filter" aria-label="Filter by month">
+                <option value="All">All months</option>
+              </select>
+            </div>
+          </header>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="transaction-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="card panel">
+          <header class="panel-header">
+            <h2>Spending overview</h2>
+          </header>
+          <div class="chart" id="chart" aria-label="Monthly spending chart"></div>
+          <div class="category-list" id="category-list"></div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="expense-dialog">
+    <div class="dialog-header">
+      <h2 id="dialog-title">Add transaction</h2>
+      <button class="icon-button" id="close-dialog" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="expense-form">
+      <input type="hidden" id="transaction-id">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="description">Description</label>
+          <input id="description" name="description" type="text" placeholder="e.g. Grocery shopping" required maxlength="60">
+        </div>
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+        <div class="field">
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Housing</option>
+            <option>Shopping</option>
+            <option>Entertainment</option>
+            <option>Health</option>
+            <option>Income</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancel-dialog" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Save transaction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = "penny-expense-transactions";
+    const categoryIcons = {
+      Food: "F",
+      Transport: "T",
+      Housing: "H",
+      Shopping: "S",
+      Entertainment: "E",
+      Health: "+",
+      Income: "I",
+      Other: "•"
+    };
+
+    const today = new Date();
+    const isoDate = (date) => {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    };
+
+    const defaultTransactions = [
+      { id: crypto.randomUUID(), description: "Monthly salary", amount: 4200, type: "income", category: "Income", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 1)) },
+      { id: crypto.randomUUID(), description: "Apartment rent", amount: 1450, type: "expense", category: "Housing", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 3)) },
+      { id: crypto.randomUUID(), description: "Whole Foods", amount: 86.42, type: "expense", category: "Food", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 5)) },
+      { id: crypto.randomUUID(), description: "Metro card", amount: 42.00, type: "expense", category: "Transport", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 7)) },
+      { id: crypto.randomUUID(), description: "New headphones", amount: 129.99, type: "expense", category: "Shopping", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 9)) }
+    ];
+
+    let transactions = loadTransactions();
+
+    const body = document.getElementById("transaction-body");
+    const categoryFilter = document.getElementById("category-filter");
+    const monthFilter = document.getElementById("month-filter");
+    const dialog = document.getElementById("expense-dialog");
+    const form = document.getElementById("expense-form");
+
+    function loadTransactions() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved !== null) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (error) {
+        console.warn("Could not load saved transactions.", error);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultTransactions));
+      return defaultTransactions;
+    }
+
+    function saveTransactions() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    }
+
+    function money(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+      }).format(value);
+    }
+
+    function formatDate(value) {
+      const date = new Date(`${value}T12:00:00`);
+      return new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      }).format(date);
+    }
+
+    function monthKey(value) {
+      const date = new Date(`${value}T12:00:00`);
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function monthLabel(key) {
+      if (key === "All") return "All months";
+      const [year, month] = key.split("-");
+      return new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" })
+        .format(new Date(Number(year), Number(month) - 1, 1));
+    }
+
+    function populateFilters() {
+      const selectedCategory = categoryFilter.value;
+      const selectedMonth = monthFilter.value;
+      const categories = [...new Set(transactions.map((item) => item.category))].sort();
+      categoryFilter.innerHTML = `<option value="All">All categories</option>` +
+        categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join("");
+      categoryFilter.value = categories.includes(selectedCategory) ? selectedCategory : "All";
+
+      const months = [...new Set(transactions.map((item) => monthKey(item.date)))].sort().reverse();
+      monthFilter.innerHTML = `<option value="All">All months</option>` +
+        months.map((month) => `<option value="${month}">${monthLabel(month)}</option>`).join("");
+      monthFilter.value = months.includes(selectedMonth) ? selectedMonth : "All";
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFilteredTransactions() {
+      return transactions
+        .filter((item) => categoryFilter.value === "All" || item.category === categoryFilter.value)
+        .filter((item) => monthFilter.value === "All" || monthKey(item.date) === monthFilter.value)
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function renderSummary() {
+      const income = transactions
+        .filter((item) => item.type === "income")
+        .reduce((sum, item) => sum + Number(item.amount), 0);
+      const expenses = transactions
+        .filter((item) => item.type === "expense")
+        .reduce((sum, item) => sum + Number(item.amount), 0);
+      document.getElementById("balance").textContent = money(income - expenses);
+      document.getElementById("income").textContent = money(income);
+      document.getElementById("expenses").textContent = money(expenses);
+
+      const expenseCount = transactions.filter((item) => item.type === "expense").length;
+      document.getElementById("expense-meta").textContent =
+        expenseCount === 1 ? "1 transaction" : `${expenseCount} transactions`;
+    }
+
+    function renderTransactions() {
+      const filtered = getFilteredTransactions();
+      if (!filtered.length) {
+        body.innerHTML = `<tr><td colspan="5" class="empty">No transactions match these filters.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filtered.map((item) => `
+        <tr>
+          <td>
+            <div class="merchant-cell">
+              <span class="category-dot">${escapeHtml(categoryIcons[item.category] || "•")}</span>
+              <span>${escapeHtml(item.description)}</span>
+            </div>
+          </td>
+          <td>${escapeHtml(item.category)}</td>
+          <td>${formatDate(item.date)}</td>
+          <td class="amount ${item.type === "income" ? "positive" : "negative"}">
+            ${item.type === "income" ? "+" : "-"}${money(Number(item.amount))}
+          </td>
+          <td class="actions">
+            <button class="row-action edit" type="button" data-id="${item.id}" title="Edit transaction" aria-label="Edit ${escapeHtml(item.description)}">✎</button>
+            <button class="row-action delete" type="button" data-id="${item.id}" title="Delete transaction" aria-label="Delete ${escapeHtml(item.description)}">×</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderCategoryList() {
+      const expenses = transactions.filter((item) => item.type === "expense");
+      const totals = expenses.reduce((result, item) => {
+        result[item.category] = (result[item.category] || 0) + Number(item.amount);
+        return result;
+      }, {});
+      const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+      const largest = entries[0]?.[1] || 1;
+
+      document.getElementById("category-list").innerHTML =
+        entries.length
+          ? entries.slice(0, 5).map(([category, amount]) => `
+            <div class="category-row">
+              <span class="category-dot">${escapeHtml(categoryIcons[category] || "•")}</span>
+              <div>
+                <div class="category-name">
+                  <span>${escapeHtml(category)}</span>
+                  <span>${money(amount)}</span>
+                </div>
+                <div class="progress"><span style="width:${Math.round(amount / largest * 100)}%"></span></div>
+              </div>
+              <span></span>
+            </div>
+          `).join("")
+          : `<div class="empty">No expenses to display.</div>`;
+    }
+
+    function renderChart() {
+      const months = {};
+      transactions.forEach((item) => {
+        if (item.type !== "expense") return;
+        const key = monthKey(item.date);
+        months[key] = (months[key] || 0) + Number(item.amount);
+      });
+
+      const keys = Object.keys(months).sort();
+      if (!keys.length) {
+        document.getElementById("chart").innerHTML = `<div class="empty">No spending yet.</div>`;
+        return;
+      }
+
+      const values = keys.map((key) => months[key]);
+      const width = 420;
+      const height = 170;
+      const padX = 8;
+      const padTop = 12;
+      const padBottom = 24;
+      const max = Math.max(...values, 1);
+      const step = values.length > 1 ? (width - padX * 2) / (values.length - 1) : 0;
+      const points = values.map((value, index) => {
+        const x = values.length === 1 ? width / 2 : padX + index * step;
+        const y = padTop + (height - padTop - padBottom) * (1 - value / max);
+        return [x, y];
+      });
+      const line = points.map((point) => point.join(",")).join(" ");
+      const area = `M ${points.map((point) => `${point[0]} ${point[1]}`).join(" L ")} L ${points[points.length - 1][0]} ${height - padBottom} L ${points[0][0]} ${height - padBottom} Z`;
+
+      document.getElementById("chart").innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Monthly spending chart">
+          <g class="chart-grid">
+            <line x1="0" y1="${padTop}" x2="${width}" y2="${padTop}" />
+            <line x1="0" y1="${(height - padBottom) / 2}" x2="${width}" y2="${(height - padBottom) / 2}" />
+            <line x1="0" y1="${height - padBottom}" x2="${width}" y2="${height - padBottom}" />
+          </g>
+          <path class="chart-area" d="${area}" />
+          <polyline class="chart-line" points="${line}" />
+          ${points.map((point) => `<circle class="chart-point" cx="${point[0]}" cy="${point[1]}" r="4" />`).join("")}
+          ${keys.map((key, index) => {
+            const x = values.length === 1 ? width / 2 : padX + index * step;
+            return `<text x="${x}" y="${height - 4}" text-anchor="middle" fill="#747976" font-size="10">${monthLabel(key).split(" ")[0].slice(0, 3)}</text>`;
+          }).join("")}
+        </svg>
+      `;
+    }
+
+    function render() {
+      populateFilters();
+      renderSummary();
+      renderTransactions();
+      renderCategoryList();
+      renderChart();
+    }
+
+    function openDialog(transaction = null) {
+      form.reset();
+      document.getElementById("transaction-id").value = transaction?.id || "";
+      document.getElementById("dialog-title").textContent = transaction ? "Edit transaction" : "Add transaction";
+      document.getElementById("description").value = transaction?.description || "";
+      document.getElementById("amount").value = transaction?.amount || "";
+      document.getElementById("type").value = transaction?.type || "expense";
+      document.getElementById("category").value = transaction?.category || "Food";
+      document.getElementById("date").value = transaction?.date || isoDate(today);
+      dialog.showModal();
+      document.getElementBy.getElementById("description").focus();
+    }
+
+    function closeDialog() {
+      dialog.close();
+    }
+
+    document.getElementById("open-add").addEventListener("click", () => openDialog());
+    document.getElementById("close-dialog").addEventListener("click", closeDialog);
+    document.getElementById("cancel-dialog").addEventListener("click", closeDialog);
+    categoryFilter.addEventListener("change", renderTransactions);
+    monthFilter.addEventListener("change", renderTransactions);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const id = document.getElementById("transaction-id").value;
+      const transaction = {
+        id: id || crypto.randomUUID(),
+        description: document.getElementById("description").value.trim(),
+        amount: Number(document.getElementById("amount").value),
+        type: document.getElementById("type").value,
+        category: document.getElementById("category").value,
+        date: document.getElementById("date").value
+      };
+
+      if (!transaction.description || !Number.isFinite(transaction.amount) || transaction.amount <= 0) return;
+      if (id) {
+        transactions = transactions.map((item) => item.id === id ? transaction : item);
+      } else {
+        transactions.unshift(transaction);
+      }
+      saveTransactions();
+      closeDialog();
+      render();
+    });
+
+    body.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-id]");
+      if (!button) return;
+      const transaction = transactions.find((item) => item.id === button.dataset.id);
+      if (!transaction) return;
+
+      if (button.classList.contains("edit")) {
+        openDialog(transaction);
+      } else if (button.classList.contains("delete")) {
+        if (window.confirm(`Delete "${transaction.description}"?`)) {
+          transactions = transactions.filter((item) => item.id !== transaction.id);
+          saveTransactions();
+          render();
+        }
+      }
+    });
+
+    document.querySelectorAll(".nav-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".nav-button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        const view = button.dataset.view;
+        document.getElementById("page-title").textContent =
+          view === "dashboard" ? "Overview" : view === "transactions" ? "Transactions" : "Budgets";
+        document.getElementById("page-subtitle").textContent =
+          view === "budgets" ? "Track your category spending." : "A clear look at your money.";
+      });
+    });
+
+    dialog.addEventListener("click", (event) => {
+      const rect = dialog.getBoundingClientRect();
+      const outside = event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom;
+      if (outside) closeDialog();
+    });
+
+    render();
+  </script>
+</body>
+</html>
