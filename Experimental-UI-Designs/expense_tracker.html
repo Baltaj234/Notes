@@ -613,13 +613,16 @@
       const d = String(date.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
     };
+    const createId = () => globalThis.crypto?.randomUUID
+      ? globalThis.crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
     const defaultTransactions = [
-      { id: crypto.randomUUID(), description: "Monthly salary", amount: 4200, type: "income", category: "Income", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 1)) },
-      { id: crypto.randomUUID(), description: "Apartment rent", amount: 1450, type: "expense", category: "Housing", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 3)) },
-      { id: crypto.randomUUID(), description: "Whole Foods", amount: 86.42, type: "expense", category: "Food", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 5)) },
-      { id: crypto.randomUUID(), description: "Metro card", amount: 42.00, type: "expense", category: "Transport", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 7)) },
-      { id: crypto.randomUUID(), description: "New headphones", amount: 129.99, type: "expense", category: "Shopping", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 9)) }
+      { id: createId(), description: "Monthly salary", amount: 4200, type: "income", category: "Income", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 1)) },
+      { id: createId(), description: "Apartment rent", amount: 1450, type: "expense", category: "Housing", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 3)) },
+      { id: createId(), description: "Whole Foods", amount: 86.42, type: "expense", category: "Food", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 5)) },
+      { id: createId(), description: "Metro card", amount: 42.00, type: "expense", category: "Transport", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 7)) },
+      { id: createId(), description: "New headphones", amount: 129.99, type: "expense", category: "Shopping", date: isoDate(new Date(today.getFullYear(), today.getMonth(), 9)) }
     ];
 
     let transactions = loadTransactions();
@@ -842,7 +845,7 @@
       document.getElementById("category").value = transaction?.category || "Food";
       document.getElementById("date").value = transaction?.date || isoDate(today);
       dialog.showModal();
-      document.getElementBy.getElementById("description").focus();
+      document.getElementById("description").focus();
     }
 
     function closeDialog() {
@@ -859,7 +862,7 @@
       event.preventDefault();
       const id = document.getElementById("transaction-id").value;
       const transaction = {
-        id: id || crypto.randomUUID(),
+        id: id || createId(),
         description: document.getElementById("description").value.trim(),
         amount: Number(document.getElementById("amount").value),
         type: document.getElementById("type").value,
