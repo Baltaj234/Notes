@@ -19,3 +19,10 @@ An error, flaw or fault in a computer program that causes it to produce an incor
 ## Design Defects
 
 Can include misalignment, overlapping, missing content/images and spacing. Font related issuse are also examples of design defects. Can include not matching font size, style, etc. Color is also another category of design defects. 
+
+## Functional Testing
+
+System is tested against the functional requirements/specifications.
+
+Black-Box Testing: You don't know (and don't care) how it works under the hood. User action leads to a system reaction. Input goes through the black box and results in some sort of output.
+
