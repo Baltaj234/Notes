@@ -15,3 +15,7 @@ Story Testing: Testing specific use cases
 
 ## Software Bug 
 An error, flaw or fault in a computer program that causes it to produce an incorrect or unepexcted result, or to behave in unintended ways.
+
+## Design Defects
+
+Can include misalignment, overlapping, missing content/images and spacing. Font related issuse are also examples of design defects. Can include not matching font size, style, etc. Color is also another category of design defects. 
